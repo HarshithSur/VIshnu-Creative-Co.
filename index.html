@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ VISHNU CREATIVE
+ Homepage — index.html
+
+=========================================================
+-->
+
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <!-- =================================================
+         1. BASIC PAGE SETTINGS
+    ================================================== -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Vishnu Creative Co."
+    >
+
+    <title>VISHNU CREATIVE CO.</title>
+
+
+    <!-- =================================================
+         2. GOOGLE FONTS
+    ================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+        rel="stylesheet"
+    >
+ <!-- FAVICON (BROWSER TAB LOGO) -->
+    <link rel="icon" type="image/png" href="/Users/harshiths/Desktop/outputs/images/favicon.png">
+    <link rel="apple-touch-icon" href="/Users/harshiths/Desktop/outputs/images/favicon.png">
+
+    <!-- =================================================
+         3. WEBSITE STYLES
+    ================================================== -->
+
+    <style>
+
+        /* ================================================
+           3.1 COLOUR VARIABLES
+        ================================================ */
+
+        :root,
+        [data-theme="dark"] {
+
+            --bg: #000;
+            --surface: #0d0d0d;
+            --panel: #060606;
+            --glass: rgba(0, 0, 0, .8);
+
+            --text: #fff;
+            --muted: #a1a1aa;
+            --faint: #52525b;
+
+            --line: rgba(255, 255, 255, .14);
+            --line-strong: rgba(255, 255, 255, .34);
+
+            --lime: #ccff00;
+            --contrast: #000;
+
+            --grid: rgba(255, 255, 255, .045);
+        }
+
+
+        /* Light Theme */
+
+        [data-theme="light"] {
+
+            --bg: #f7f7f5;
+            --surface: #eee;
+            --panel: #fff;
+            --glass: rgba(247, 247, 245, .5);
+
+            --text: #0a0a0a;
+            --muted: #3f3f46;
+            --faint: #71717a;
+
+            --line: rgba(10, 10, 10, .13);
+            --line-strong: rgba(10, 10, 10, .34);
+
+            --lime: #fff;
+            --contrast: #0a0a0a;
+
+            --grid: rgba(10, 10, 10, .05);
+        }
+
+
+        /* ================================================
+           3.2 GLOBAL STYLES
+        ================================================ */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        body {
+            min-width: 320px;
+            background: var(--bg);
+            color: var(--text);
+
+            font: 600 14px 'Plus Jakarta Sans', sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        a,
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        a,
+        button,
+        select,
+        [role="button"],
+        [data-open-contact],
+        .hoverable,
+        .fab-btn {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1400px, 100%);
+            margin: auto;
+            padding-inline: 20px;
+        }
+
+        @media (min-width: 768px) {
+
+            .container {
+                padding-inline: 40px;
+            }
+
+        }
+
+
+        /* ================================================
+           3.3 TYPOGRAPHY
+        ================================================ */
+
+        .display-xl,
+        .display-lg,
+        .display-md {
+
+            font-family: Unbounded, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -.04em;
+
+        }
+
+        .display-xl {
+            font-weight: 900;
+            line-height: .98;
+        }
+
+        .display-lg {
+            font-weight: 800;
+            line-height: 1.04;
+        }
+
+        .display-md {
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+
+
+        /* Accessibility */
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 8px;
+            z-index: 100;
+
+            color: var(--contrast);
+            background: var(--lime);
+
+            padding: 10px;
+        }
+
+        .skip-link:focus {
+            left: 8px;
+        }
+
+
+        /* ================================================
+           3.4 HEADER & NAVIGATION
+        ================================================ */
+
+
+
+        /* Main Header */
+
+        .hud-header {
+
+            position: sticky;
+            z-index: 60;
+            top: 0;
+
+            background: var(--glass);
+
+            border-bottom: 1px solid var(--line);
+
+            backdrop-filter: blur(16px);
+        }
+
+        .hud-inner {
+
+            min-height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 22px;
+        }
+
+
+        /* Logo */
+
+        .brand-link {
+
+            color: var(--text);
+            text-decoration: none;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 210px;
+        }
+
+        .brand-title {
+
+            font: 800 16px Unbounded, sans-serif;
+            letter-spacing: -.05em;
+        }
+
+
+        /* Navigation */
+
+        .hud-nav,
+        .footer-links {
+
+            display: flex;
+            align-items: center;
+
+            gap: 24px;
+        }
+
+        .nav-link,
+        .footer-links a,
+        .footer-links button {
+
+            padding: 7px 0;
+
+            color: var(--muted);
+
+            border: 0;
+            background: transparent;
+
+            text-decoration: none;
+
+            font: 700 11px 'Space Mono', monospace;
+
+            letter-spacing: .13em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active,
+        .footer-links a:hover,
+        .footer-links button:hover {
+
+            color: var(--text);
+        }
+
+        .nav-link.active {
+
+            border-bottom: 1px solid var(--lime);
+        }
+
+
+        /* Header Controls */
+
+        .hud-controls {
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        /* Buttons */
+
+        .btn-primary,
+        .btn-ghost {
+
+            border: 1px solid var(--line-strong);
+
+            padding: 12px 17px;
+
+            color: var(--text);
+            background: transparent;
+
+            font: 700 10px 'Space Mono', monospace;
+
+            letter-spacing: .1em;
+            text-transform: uppercase;
+
+            transition: .2s;
+        }
+
+        .btn-primary {
+
+            background: var(--lime);
+
+            border-color: var(--lime);
+
+            color: var(--contrast);
+        }
+
+        .btn-primary:hover,
+        .btn-ghost:hover {
+
+            transform: translateY(-2px);
+
+            border-color: var(--lime);
+        }
+
+        .mobile-nav-strip {
+            display: none;
+        }
+
+        .theme-label {
+            display: inline;
+        }
+
+
+        /* Header Responsive Design */
+
+        @media (max-width: 980px) {
+
+            .hud-nav {
+                display: none;
+            }
+
+            .theme-label {
+                display: none;
+            }
+
+            .mobile-nav-strip {
+
+                display: flex;
+
+                justify-content: space-around;
+
+                border-top: 1px solid var(--line);
+            }
+
+            .mobile-nav-strip a,
+            .mobile-nav-strip button {
+
+                padding: 12px;
+
+                color: var(--muted);
+
+                border: 0;
+                background: transparent;
+
+                text-decoration: none;
+
+                font: 700 10px 'Space Mono', monospace;
+
+                letter-spacing: .12em;
+            }
+
+            .mobile-nav-strip a.active {
+
+                color: var(--text);
+
+                border-bottom: 1px solid var(--lime);
+            }
+
+        }
+
+
+        @media (max-width: 590px) {
+
+            .theme-toggle {
+                display: none;
+            }
+
+            .brand-link {
+                min-width: 0;
+            }
+
+            .hud-inner {
+                min-height: 62px;
+            }
+
+            .hud-controls {
+                gap: 8px;
+            }
+
+            .hud-controls .btn-primary {
+
+                padding: 10px;
+
+                font-size: 9px;
+            }
+
+        }
+
+   
+
+       /* ================================================
+   3.5 HERO SECTION (4K RICH COLOUR + SCROLL ZOOM)
+================================================ */
+
+.hero {
+    position: relative;
+    height: 260svh; /* was 175svh — larger value makes the scroll animation slower & longer */
+    margin-top: 0;
+    isolation: isolate;
+    border-bottom: 1px solid var(--line);
+}
+
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100svh;
+            width: 100%;
+            display: grid;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+
+        /* Hero Background Video */
+
+        .hero-video,
+        .hero-fallback,
+        .hero-scrim {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-video {
+            z-index: -3;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            filter: contrast(1.07) saturate(1.16) brightness(1.02);
+            transition: opacity .45s ease;
+            will-change: opacity, transform;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+
+        .hero-video.is-active {
+            opacity: 1;
+        }
+
+
+        /* Hero Fallback Background */
+
+        .hero-fallback {
+
+            z-index: -4;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 42%,
+                    rgba(204, 255, 0, .14),
+                    transparent 34%
+                ),
+
+                repeating-linear-gradient(
+                    165deg,
+                    transparent 0 26px,
+                    rgba(255, 255, 255, .1) 27px 28px,
+                    transparent 29px 53px
+                ),
+
+                #000;
+        }
+
+
+        /* Video Overlay */
+
+        .hero-scrim {
+
+            z-index: -2;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(0, 0, 0, .02),
+                    rgba(0, 0, 0, .46)
+                ),
+
+                linear-gradient(
+                    180deg,
+                    rgba(0, 0, 0, .34),
+                    transparent 42%,
+                    rgba(0, 0, 0, .44)
+                );
+        }
+
+/* Hero Content Position */
+
+.hero-content {
+
+    align-self: end;
+
+    margin: auto auto 0;
+
+    text-align: center;
+
+    padding: 0 20px 60px;
+}
+
+
+        /* Main Hero Headline (Scroll-Linked Rise, Zoom & Vanish) */
+
+        .hero-headline {
+            max-width: 1000px;
+            margin: 0 auto 26px;
+            color: #fff;
+            font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+            line-height: 1.12;
+            transform-origin: center center;
+            will-change: transform, opacity, filter;
+        }
+
+
+        /* Hero Buttons */
+
+        .hero-actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 14px;
+
+            margin-top: 28px;
+            will-change: transform, opacity;
+        }
+
+        .hero-actions a.btn-ghost {
+            color: #fff;
+            border-color: #fff;
+        }
+
+
+        /* Hero Bottom Information */
+
+        .hero-bottom {
+
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            padding-block: 20px;
+
+            color: #d4d4d8;
+
+            font: 700 10px 'Space Mono', monospace;
+
+            letter-spacing: .12em;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                height: 155svh;
+            }
+
+            .hero-content {
+                padding-bottom: 76px;
+            }
+        }
+
+
+        /* ================================================
+           3.6 INTRODUCTION SECTION
+        ================================================ */
+
+        .intro {
+
+            position: relative;
+
+            padding: 104px 0;
+
+            border-bottom: 1px solid var(--line);
+
+            background-image:
+
+                linear-gradient(
+                    var(--grid) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    var(--grid) 1px,
+                    transparent 1px
+                );
+
+            background-size: 48px 48px;
+        }
+
+
+        /* Introduction Layout */
+
+        .intro-grid {
+
+            display: grid;
+
+            grid-template-columns: 1.25fr .75fr;
+
+            gap: 64px;
+
+            align-items: end;
+        }
+
+
+        /* Introduction Label */
+
+        .section-kicker {
+
+            color: var(--text);
+
+            font: 700 11px 'Space Mono', monospace;
+
+            letter-spacing: .18em;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* Introduction Heading */
+
+        .intro h2 {
+
+            font-size: clamp(1.65rem, 3.6vw, 3.1rem);
+        }
+
+
+        /* Introduction Description */
+
+        .intro-copy {
+
+            padding: 30px;
+
+            border: 1px solid var(--line-strong);
+
+            border-radius: 12px;
+
+            background: var(--panel);
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.75;
+
+            letter-spacing: .02em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* Introduction Responsive */
+
+        @media (max-width: 850px) {
+
+            .intro-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 30px;
+            }
+
+        }
+
+
+        /* ================================================
+           3.7 FOOTER SECTION
+        ================================================ */
+
+        .studio-footer {
+
+            padding: 44px 0 36px;
+
+            background: var(--panel);
+        }
+
+
+        /* Footer Call To Action */
+
+        .footer-cta {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 24px;
+
+            max-width: 960px;
+
+            margin: 0 auto 42px;
+
+            padding: 32px 30px;
+
+            border: 1px solid var(--line-strong);
+
+            border-radius: 14px;
+
+            background: var(--bg);
+        }
+
+        .footer-cta h2 {
+
+            font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+
+            max-width: 540px;
+        }
+
+
+        /* Footer Bottom */
+
+        .footer-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            padding-top: 26px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font: 700 10px 'JetBrains Mono', monospace;
+            letter-spacing: .12em;
+        }
+
+        .footer-brand {
+
+            color: var(--text);
+
+            font: 800 13px Unbounded, sans-serif;
+
+            letter-spacing: -.05em;
+        }
+
+
+        /* Footer Responsive */
+
+        @media (max-width: 780px) {
+
+            .footer-cta,
+            .footer-bottom {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+             .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+
+        }
+
+
+        /* ================================================
+           3.8 ENQUIRY POPUP / MODAL
+        ================================================ */
+
+        .modal-backdrop {
+
+            position: fixed;
+
+            z-index: 100;
+
+            inset: 0;
+
+            display: none;
+
+            place-items: center;
+
+            padding: 16px;
+
+            background: rgba(0, 0, 0, .82);
+
+            backdrop-filter: blur(14px);
+        }
+
+        .modal-backdrop.is-open {
+            display: grid;
+        }
+
+
+        /* Modal Panel */
+
+        .modal-panel {
+
+            width: min(620px, 100%);
+
+            max-height: 92vh;
+
+            overflow: auto;
+
+            padding: 28px;
+
+            border: 1px solid var(--line-strong);
+
+            border-radius: 14px;
+
+            background: var(--bg);
+
+            box-shadow: 0 24px 80px #000;
+        }
+
+
+        /* Modal Header */
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 16px;
+
+            padding-bottom: 20px;
+
+            margin-bottom: 24px;
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-header p {
+
+            margin-top: 6px;
+
+            color: var(--faint);
+
+            font: 700 10px 'Space Mono', monospace;
+
+            letter-spacing: .11em;
+        }
+
+
+        /* Enquiry Form Layout */
+
+        .form-grid {
+
+            display: grid;
+
+            gap: 16px;
+        }
+
+        .form-grid-2 {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 16px;
+        }
+
+
+        /* Form Labels */
+
+        .field-label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: var(--text);
+
+            font: 700 10px 'Space Mono', monospace;
+
+            letter-spacing: .14em;
+        }
+
+
+        /* Form Input Fields */
+
+        .field-input,
+        .field-select,
+        .field-textarea {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid var(--line);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: var(--panel);
+
+            color: var(--text);
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        /* Input Focus */
+
+        .field-input:focus,
+        .field-select:focus,
+        .field-textarea:focus {
+
+            border-color: var(--lime);
+        }
+
+
+        /* Message Box */
+
+        .field-textarea {
+
+            min-height: 105px;
+
+            resize: vertical;
+        }
+
+
+        /* Successful Submission Message */
+
+        .transmission-success {
+
+            display: none;
+
+            padding: 30px 8px;
+
+            text-align: center;
+        }
+
+        .transmission-success.is-visible {
+            display: block;
+        }
+
+        .transmission-success p {
+
+            margin: 12px 0 22px;
+
+            color: var(--muted);
+
+            font: 700 11px 'Space Mono', monospace;
+
+            line-height: 1.7;
+        }
+
+
+        /* Modal Responsive */
+
+        @media (max-width: 600px) {
+
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-panel {
+                padding: 23px;
+            }
+
+        }
+
+
+        /* ================================================
+           3.9 VELOCITY-REACTIVE HEADER (TRANSPARENT -> DARK)
+        ================================================ */
+
+        .hud-header,
+        [data-theme="dark"] .hud-header,
+        [data-theme="light"] .hud-header {
+            --header-alpha: 0;
+            --header-blur: 0px;
+            --header-border-alpha: 0;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            z-index: 60 !important;
+            background: rgba(0, 0, 0, var(--header-alpha)) !important;
+            background-color: rgba(0, 0, 0, var(--header-alpha)) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, var(--header-border-alpha)) !important;
+            box-shadow: none !important;
+            backdrop-filter: blur(var(--header-blur)) !important;
+            -webkit-backdrop-filter: blur(var(--header-blur)) !important;
+            transition: background-color .14s ease-out, border-color .14s ease-out, backdrop-filter .14s ease-out;
+        }
+
+        .hud-header .brand-link,
+        .hud-header .nav-link,
+        .hud-header .mobile-nav-strip a,
+        .hud-header .mobile-nav-strip button,
+        .hud-header .theme-toggle {
+            color: #fff;
+            transition: color .25s ease;
+        }
+
+        .hud-header .mobile-nav-strip {
+            border-top-color: rgba(255, 255, 255, .14);
+        }
+
+        .hud-header .theme-toggle {
+            border-color: rgba(255, 255, 255, .5);
+            background: rgba(0, 0, 0, .25);
+        }
+
+
+        /* ================================================
+           3.12 FLOATING WHATSAPP & CALL BUTTONS
+        ================================================ */
+
+        .floating-actions {
+            position: fixed;
+            right: 23px;
+            bottom: 86px;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .fab-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+            transition: transform .22s ease, box-shadow .22s ease;
+        }
+
+        .fab-btn:hover {
+            transform: translateY(-3px) scale(1.06);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+        }
+
+        .fab-whatsapp {
+            background: #25d366;
+            color: #fff;
+        }
+
+        .fab-call {
+            background: #ccff00;
+            color: #000;
+        }
+
+        .fab-whatsapp img,
+        .fab-call img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .fab-whatsapp img {
+            filter: brightness(0) invert(1);
+        }
+
+        @media (max-width: 590px) {
+            .floating-actions {
+                right: 16px;
+                bottom: 18px;
+                gap: 12px;
+            }
+
+            .fab-btn {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         4. ACCESSIBILITY & SCROLL PROGRESS
+    ====================================================== -->
+
+    <a class="skip-link" href="#main-content">
+        Skip to content
+    </a>
+
+
+
+    <!-- =====================================================
+         5. WEBSITE HEADER
+    ====================================================== -->
+
+    <header class="hud-header">
+
+        <div class="container hud-inner">
+
+            <!-- LOGO -->
+            <a
+                class="brand-link hoverable"
+                href="index.html"
+                aria-label="Vishnu Creative Co. home"
+            >
+                <span class="brand-title">
+                    VISHNU CREATIVE CO.
+                </span>
+            </a>
+
+            <!-- DESKTOP NAVIGATION -->
+            <nav
+                class="hud-nav"
+                aria-label="Primary navigation"
+            >
+                <a class="nav-link active hoverable" href="index.html">
+                    HOME
+                </a>
+                <a class="nav-link hoverable" href="services.html">
+                    ABOUT US
+                </a>
+                <button
+                    class="nav-link hoverable"
+                    type="button"
+                    data-open-contact
+                >
+                    ENQUIRE
+                </button>
+            </nav>
+
+            <!-- HEADER CONTROLS -->
+            <div class="hud-controls">
+
+                <button
+                    class="btn-primary hoverable"
+                    type="button"
+                    data-open-contact
+                >
+                    INITIATE CONTACT
+                </button>
+
+                <button
+                    id="themeToggle"
+                    class="btn-ghost theme-toggle hoverable"
+                    type="button"
+                    aria-label="Switch colour theme"
+                >
+                    <span
+                        class="theme-label"
+                        id="themeToggleText"
+                    >
+                        DARK MODE
+                    </span>
+                    ◐
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+
+        <nav
+            class="mobile-nav-strip"
+            aria-label="Mobile navigation"
+        >
+
+            <a
+                class="active hoverable"
+                href="index.html"
+            >
+                HOME
+            </a>
+
+            <a class="hoverable" href="services.html">
+                ABOUT US
+            </a>
+
+            <button
+                class="hoverable"
+                type="button"
+                data-open-contact
+            >
+                ENQUIRE
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         6. MAIN WEBSITE CONTENT
+    ====================================================== -->
+
+    <main id="main-content">
+
+
+        <!-- ================================================
+             6.1 HERO SECTION (STICKY SCROLL STAGE)
+        ================================================= -->
+
+        <section
+            id="heroSection"
+            class="hero"
+            aria-labelledby="hero-title"
+        >
+
+            <div class="hero-sticky">
+
+                <!-- Background Fallback -->
+
+                <div
+                    class="hero-fallback"
+                    aria-hidden="true"
+                ></div>
+
+
+                <!-- Background Videos (4K 60fps Seamless Loop) -->
+                <video
+                    id="heroVideoA"
+                    class="hero-video"
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="4K 60fps studio showreel"
+                ></video>
+
+                <video
+                    id="heroVideoB"
+                    class="hero-video"
+                    muted
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                ></video>
+
+
+                <!-- Video Overlay -->
+
+                <div
+                    class="hero-scrim"
+                    aria-hidden="true"
+                ></div>
+
+
+                <!-- Hero Text Content -->
+
+                <div class="container hero-content">
+
+
+                    <!-- Main Headline (Rises, Enlarges & Vanishes on Scroll) -->
+
+                    <h1
+                        id="hero-title"
+                        class="display-xl hero-headline"
+                    >
+
+                        WE DON'T JUST CAPTURE MOMENTS.<br>
+                        WE CREATE EXPERIENCES.
+
+                    </h1>
+
+
+                    <!-- Hero Buttons -->
+
+                    <div id="heroActions" class="hero-actions">
+
+                        <button
+                            class="btn-primary hoverable"
+                            type="button"
+                            data-open-contact
+                        >
+                            INITIATE CONTACT
+                        </button>
+
+                       <a
+                            class="btn-ghost hoverable"
+                            href="services.html"
+                        >
+                            ABOUT US
+                        </a> 
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hero Bottom Information -->
+
+                <div class="container hero-bottom">
+
+                    <span>
+                        VISHNU STUDIO
+                    </span>
+
+                    <span>
+                        ESTD 1952
+                    </span>
+
+                    <span>
+                        BENGALURU
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================
+             6.2 INTRODUCTION SECTION
+        ================================================= -->
+
+        <section
+            class="intro"
+            aria-labelledby="intro-title"
+        >
+
+            <div class="container intro-grid">
+
+
+                <!-- Introduction Heading -->
+
+                <div>
+
+                    <h2
+                        id="intro-title"
+                        class="display-lg"
+                    >
+
+                       PHOTOGRAPHY, VIDEOGRAPHY &amp; REELS.
+
+                    </h2>
+
+                </div>
+
+
+                <!-- Introduction Description -->
+
+                <p class="intro-copy">
+
+                    <span style="color: #ccff00; font-weight: 800; font-size: 16px;">VISHNU CREATIVE CO.</span> DELIVERS HIGH QUALITY
+                    REELS, PHOTOGRAPHY &amp; VIDEOGRAPHY.
+                    FROM CONCEPT TO FINAL CUT, EVERY FRAME
+                    IS SHOT AND EDITED FOR MAXIMUM IMPACT
+                    AND CLARITY.
+
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         7. WEBSITE FOOTER
+    ====================================================== -->
+
+    <footer class="studio-footer">
+
+        <div class="container">
+
+
+            <!-- Footer Call To Action -->
+
+            <section class="footer-cta">
+
+                <div>
+
+                    <p class="section-kicker">
+                    READY TO COLLABORATE
+                    </p>
+
+                    <h2 class="display-lg">
+
+                       EVERY GREAT STORY STARTS WITH A CONVERSATION.
+
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="btn-primary hoverable"
+                    type="button"
+                    data-open-contact
+                >
+                     INITIATE CONTACT 
+                </button>
+
+            </section>
+
+
+            <!-- Footer Bottom Navigation -->
+
+            <div class="footer-bottom">
+
+
+                               <!-- Copyright, Address, Instagram, Phone & Email -->
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+
+                    <div style="font-size: 12px;">
+
+                        <span class="footer-brand" style="font-size: 18px;">
+                            VISHNU CREATIVE CO.
+                        </span>
+
+                    </div>
+
+                    <a
+                        class="hoverable"
+                        href="https://maps.app.goo.gl/df7rUNmBkt1GAHWn9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="color: var(--text); text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .03em;"
+                    >
+                        No. 68, Sirsi Road, Chamarajapete, Bengaluru - 560018 ↗
+                    </a>
+
+                                        <a
+                        class="hoverable"
+                        href="https://www.instagram.com/vishnucreativeco/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Vishnu Creative Co. on Instagram"
+                        style="display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--text); text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .03em;"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>@vishnucreativeco</span>
+                    </a>
+
+
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .03em;">
+
+                        <a
+                            class="hoverable"
+                            href="tel:+919620300957"
+                            style="color: var(--text); text-decoration: none;"
+                        >
+                            +91 9620300957
+                        </a>
+
+                        <span style="color: var(--lime);">//</span>
+
+                        <a
+                            class="hoverable"
+                            href="mailto:vishnucreativeco@gmail.com"
+                            style="color: var(--text); text-decoration: none;"
+                        >
+                            vishnucreativeco@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Footer Links -->
+
+                <nav
+                    class="footer-links"
+                    aria-label="Footer navigation"
+                >
+
+                    <a class="hoverable" href="index.html">
+                        HOME
+                    </a>
+
+                    <a class="hoverable" href="services.html">
+                        ABOUT US
+                    </a>
+
+                    <button
+                        class="hoverable"
+                        type="button"
+                        data-open-contact
+                    >
+                        ENQUIRE
+                    </button>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         8. ENQUIRY POPUP
+    ====================================================== -->
+
+    <div
+        id="contactModal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-hidden="true"
+    >
+
+        <div class="modal-panel">
+
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3
+                        id="modalTitle"
+                        class="display-md"
+                    >
+                       ENQUIRY
+
+                    <p>
+                        VISHNU CREATIVE CO.
+                    </p>
+
+                </div>
+
+
+                <!-- Close Button -->
+
+                <button
+                    id="closeModalBtn"
+                    class="btn-ghost hoverable"
+                    type="button"
+                >
+                    ESC
+                </button>
+
+            </div>
+
+
+
+            <!-- ============================================
+                 ENQUIRY FORM
+            ============================================= -->
+
+            <form
+                id="contactForm"
+                class="form-grid"
+            >
+
+
+                <!-- Name and Organization -->
+
+                <div class="form-grid-2">
+
+
+                    <!-- Name -->
+
+                    <div>
+
+                        <label
+                            class="field-label"
+                            for="fieldName"
+                        >
+                            NAME *
+                        </label>
+
+                        <input
+                            class="field-input hoverable"
+                            id="fieldName"
+                            required
+                            placeholder="FULL NAME"
+                        >
+
+                    </div>
+
+
+                    <!-- Organization -->
+
+                    <div>
+
+                        <label
+                            class="field-label"
+                            for="fieldOrg"
+                        >
+                            ORGANIZATION
+                        </label>
+
+                        <input
+                            class="field-input hoverable"
+                            id="fieldOrg"
+                            placeholder="FROM"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Email and Service -->
+
+                <div class="form-grid-2">
+
+
+                    <!-- Email -->
+
+                    <div>
+
+                        <label
+                            class="field-label"
+                            for="fieldEmail"
+                        >
+                            EMAIL *
+                        </label>
+
+                        <input
+                            class="field-input hoverable"
+                            id="fieldEmail"
+                            type="email"
+                            required
+                            placeholder="YOURNAME@GMAIL.COM"
+                        >
+
+                    </div>
+
+
+                    <!-- Service Selection -->
+
+                    <div>
+
+                        <label
+                            class="field-label"
+                            for="fieldService"
+                        >
+                            SERVICE NEEDED
+                        </label>
+
+                        <select
+                            class="field-select hoverable"
+                            id="fieldService"
+                        >
+
+                            <option>
+                                REELS &amp; SHORT-FORM VIDEO
+                            </option>
+
+                            <option selected>
+                                PHOTOGRAPHY
+                            </option>
+
+                            <option>
+                                VIDEOGRAPHY
+                            </option>
+
+                            <option>
+                               FULL PHOTO + VIDEO + REELS
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+<!-- Phone & Event Date -->
+<div class="form-grid-2">
+    <div>
+        <label class="field-label" for="fieldPhone">PHONE / WHATSAPP *</label>
+        <input class="field-input hoverable" id="fieldPhone" type="tel" required placeholder="+91 98765 43210">
+    </div>
+    <div>
+        <label class="field-label" for="fieldEventDate">EVENT DATE</label>
+        <input class="field-input hoverable" id="fieldEventDate" type="date">
+    </div>
+</div>
+
+<!-- Venue & Budget -->
+<div class="form-grid-2">
+    <div>
+        <label class="field-label" for="fieldVenue">VENUE / LOCATION</label>
+        <input class="field-input hoverable" id="fieldVenue" placeholder="BENGALURU / VENUE NAME">
+    </div>
+    <div>
+        <label class="field-label" for="fieldBudget">ESTIMATED BUDGET</label>
+        <input class="field-input hoverable" id="fieldBudget" placeholder="E.G. ₹25,000 - ₹50,000">
+    </div>
+</div>
+
+
+
+                <!-- Message -->
+
+                <div>
+
+                    <label
+                        class="field-label"
+                        for="fieldMessage"
+                    >
+                        MESSAGE *
+                    </label>
+
+                    <textarea
+                        class="field-textarea hoverable"
+                        id="fieldMessage"
+                        required
+                        placeholder="DESCRIBE YOUR PROJECT GOALS, TIMELINE &amp; VISION..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- Submit Button -->
+
+                <button
+                    class="btn-primary hoverable"
+                    type="submit"
+                >
+                    TRANSMIT DATA →
+                </button>
+
+            </form>
+
+
+
+            <!-- ============================================
+                 SUCCESS MESSAGE
+            ============================================= -->
+
+            <div
+                id="transmissionSuccess"
+                class="transmission-success"
+            >
+
+                <h4 class="display-md">
+                    TRANSMISSION CONFIRMED
+                </h4>
+
+                <p>
+
+                    YOUR BRIEF HAS BEEN ENCRYPTED
+                    &amp; LOGGED WITH VISHNU CREATIVE CO.
+
+                    WE WILL RESPOND WITHIN 24 HOURS.
+
+                </p>
+
+                <button
+                    id="doneModalBtn"
+                    class="btn-primary hoverable"
+                    type="button"
+                >
+                    RETURN TO SITE
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FLOATING WHATSAPP & CALL BUTTONS
+    ====================================================== -->
+
+    <div class="floating-actions" aria-label="Quick contact options">
+
+        <!-- WhatsApp Button -->
+        <a
+            class="fab-btn fab-whatsapp hoverable"
+            href="https://wa.me/919620300957?text=Hi%20Vishnu%20Creative%20Co.%2C%20I%27d%20like%20to%20enquire%20about%20a%20shoot."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+        >
+            <img
+                src="/Users/harshiths/Desktop/outputs/images/whatsapp.png"
+                alt="WhatsApp"
+            >
+        </a>
+
+        <!-- Direct Phone Call Button -->
+        <a
+            class="fab-btn fab-call hoverable"
+            href="tel:+919620300957"
+            aria-label="Call Vishnu Creative Co."
+        >
+            <img
+                src="/Users/harshiths/Desktop/outputs/images/support.png"
+                alt="Call"
+            >
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         9. JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* ================================================
+           9.1 INITIALIZE WEBSITE
+        ================================================ */
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+
+            /* Common Selectors */
+
+            const $ = selector =>
+                document.querySelector(selector);
+
+            const $$ = selector =>
+                document.querySelectorAll(selector);
+
+
+            /* Main Elements */
+
+            const html = document.documentElement;
+
+            const modal = $('#contactModal');
+
+            const form = $('#contactForm');
+
+            const success = $('#transmissionSuccess');
+
+            const service = $('#fieldService');
+
+
+
+            /* ============================================
+               9.2 THEME TOGGLE
+            ============================================= */
+
+            const setTheme = mode => {
+
+                html.dataset.theme = mode;
+
+                localStorage.setItem(
+                    'vcc_theme_mode',
+                    mode
+                );
+
+                $('#themeToggleText').textContent =
+                    mode === 'dark'
+                        ? 'DARK MODE'
+                        : 'LIGHT MODE';
+
+            };
+
+
+            /* Load Saved Theme */
+
+            setTheme(
+                localStorage.getItem('vcc_theme_mode') || 'dark'
+            );
+
+
+            /* Switch Theme */
+
+            $('#themeToggle').addEventListener('click', () => {
+
+                setTheme(
+                    html.dataset.theme === 'dark'
+                        ? 'light'
+                        : 'dark'
+                );
+
+            });
+
+
+
+            /* ============================================
+               9.3 HERO BACKGROUND VIDEO (4K 3X SPEED LOOP)
+            ============================================= */
+
+            const players = [$('#heroVideoA'), $('#heroVideoB')];
+            const PLAYS_PER_CLIP = 1;
+            const PLAYBACK_SPEED = 0.9;
+            const VIDEO_BASE_PATH = 'file:///Users/harshiths/Desktop/outputs/video/';
+
+            const applySpeed = player => {
+                if (player) {
+                    player.defaultPlaybackRate = PLAYBACK_SPEED;
+                    player.playbackRate = PLAYBACK_SPEED;
+                }
+            };
+
+            const playlist = [
+                /*'463586_Drone_Landscape_Drone_Mountains_3840x2160.mp4',
+                '13274172_1920_1080_50fps.mp4',
+                '35575-407595493.mp4',
+                '14707286_3840_2160_60fps.mp4',
+                'mixkit-landscape-of-a-large-lake-during-sunset-from-the-air-4998-4k.mp4',
+                '14723620_3840_2160_60fps.mp4',
+                '20123301-uhd_3840_2160_25fps.mp4',
+                '4961660_Bangalore_Bengaluru_India_3840x2160.mp4',
+                '4961705_Bangalore_Bengaluru_India_3840x2160.mp4',
+                '14692326_3840_2160_60fps.mp4',
+                '21118-315137091.mp4',*/
+                'Homerun.mp4',
+                'Corporate.mp4',
+                'Waves.mp4',
+                'Waterfalls1.mp4',
+                'Waterfalls.mp4',
+            ].map(file => VIDEO_BASE_PATH + file);
+
+            let currentClip = 0;
+            let playCount = 1;
+            let activePlayer = 0;
+            let isSwitching = false;
+
+            const getNextClipIndex = fromIndex => {
+                if (!playlist.length) return 0;
+                return (fromIndex + 1) % playlist.length;
+            };
+
+            const prepareClip = (playerIndex, clipIndex) => {
+                const player = players[playerIndex];
+                if (!player || !playlist.length) return;
+                const src = playlist[clipIndex % playlist.length];
+                applySpeed(player);
+                if (player.getAttribute('src') !== src) {
+                    player.src = src;
+                    player.load();
+                }
+            };
+
+            const switchToClip = (nextClipIndex, nextPlayCount) => {
+                if (isSwitching || !playlist.length) return;
+                isSwitching = true;
+
+                const current = players[activePlayer];
+                const nextIndex = 1 - activePlayer;
+                const next = players[nextIndex];
+
+                prepareClip(nextIndex, nextClipIndex);
+                next.currentTime = 0;
+                applySpeed(next);
+                playCount = nextPlayCount;
+
+                next.play().then(() => {
+                    applySpeed(next);
+                    next.classList.add('is-active');
+                    current.classList.remove('is-active');
+
+                    setTimeout(() => {
+                        current.pause();
+                        currentClip = nextClipIndex;
+                        activePlayer = nextIndex;
+                        isSwitching = false;
+
+                        const upcomingClip =
+                            playCount < PLAYS_PER_CLIP
+                                ? currentClip
+                                : getNextClipIndex(currentClip);
+                        prepareClip(1 - activePlayer, upcomingClip);
+                    }, 450);
+                }).catch(() => {
+                    isSwitching = false;
+                    currentClip = nextClipIndex;
+                    activePlayer = nextIndex;
+                    const skipClip = getNextClipIndex(currentClip);
+                    prepareClip(activePlayer, skipClip);
+                    currentClip = skipClip;
+                    playCount = 1;
+                    players[activePlayer].currentTime = 0;
+                    applySpeed(players[activePlayer]);
+                    players[activePlayer].play().catch(() => {});
+                });
+            };
+
+            const advancePlayback = () => {
+                if (isSwitching || !playlist.length) return;
+
+                if (playCount < PLAYS_PER_CLIP) {
+                    const active = players[activePlayer];
+                    playCount += 1;
+                    active.currentTime = 0;
+                    applySpeed(active);
+                    active.play().catch(() => {});
+                } else {
+                    const nextClipIndex = getNextClipIndex(currentClip);
+                    switchToClip(nextClipIndex, 1);
+                }
+            };
+
+            if (playlist.length) {
+                prepareClip(0, 0);
+                prepareClip(1, PLAYS_PER_CLIP > 1 ? 0 : 1);
+
+                players[0].addEventListener('canplay', () => {
+                    applySpeed(players[0]);
+                    players[0].classList.add('is-active');
+                    players[0].play().catch(() => {});
+                }, { once: true });
+
+                players.forEach(player => {
+                    player.addEventListener('loadedmetadata', () => applySpeed(player));
+                    player.addEventListener('play', () => applySpeed(player));
+
+                    player.addEventListener('ended', () => {
+                        if (player === players[activePlayer]) {
+                            advancePlayback();
+                        }
+                    });
+
+                    player.addEventListener('error', () => {
+                        if (player === players[activePlayer] && !isSwitching) {
+                            const nextClipIndex = getNextClipIndex(currentClip);
+                            currentClip = nextClipIndex;
+                            playCount = 1;
+                            prepareClip(activePlayer, nextClipIndex);
+                            applySpeed(player);
+                            player.play().catch(() => {});
+                        }
+                    });
+                });
+            }
+
+
+            /* ============================================
+               9.4 ENQUIRY POPUP CONTROLS
+            ============================================= */
+
+
+            /* Open Popup */
+
+            const open = choice => {
+
+                if (choice) {
+                    service.value = choice;
+                }
+
+                form.style.display = 'grid';
+
+                success.classList.remove('is-visible');
+
+                modal.classList.add('is-open');
+
+                modal.setAttribute(
+                    'aria-hidden',
+                    'false'
+                );
+
+                $('#fieldName').focus();
+
+            };
+
+
+            /* Close Popup */
+
+            const close = () => {
+
+                modal.classList.remove('is-open');
+
+                modal.setAttribute(
+                    'aria-hidden',
+                    'true'
+                );
+
+            };
+
+
+            /* Activate All Contact Buttons */
+
+            $$('[data-open-contact]').forEach(button => {
+
+                button.addEventListener('click', () => {
+
+                    open(button.dataset.service);
+
+                });
+
+            });
+
+
+            /* Close Button */
+
+            $('#closeModalBtn').addEventListener(
+                'click',
+                close
+            );
+
+
+            /* Return To Website */
+
+            $('#doneModalBtn').addEventListener('click', () => {
+
+                form.reset();
+
+                close();
+
+            });
+
+
+            /* Close When Clicking Outside */
+
+            modal.addEventListener('click', event => {
+
+                if (event.target === modal) {
+
+                    close();
+
+                }
+
+            });
+
+
+            /* Close With Escape Key */
+
+            document.addEventListener('keydown', event => {
+
+                if (
+                    event.key === 'Escape' &&
+                    modal.classList.contains('is-open')
+                ) {
+
+                    close();
+
+                }
+
+            });
+
+
+
+            /* ============================================
+               9.5 ENQUIRY FORM SUBMISSION
+            ============================================= */
+
+           const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyNb_FoRTMoNCA6kmbKEbrWPN-BMHY7kRvh2JB30Uf2Qfma-jjjmaGBYO2NeaxvdM8/exec';
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'SENDING...';
+
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+
+    const payload = {
+        name: $('#fieldName').value.trim(),
+        phone: $('#fieldPhone') ? $('#fieldPhone').value.trim() : '',
+        email: $('#fieldEmail').value.trim(),
+        organization: $('#fieldOrg') ? $('#fieldOrg').value.trim() : '',
+        service: $('#fieldService').value,
+        eventDate: $('#fieldEventDate') ? $('#fieldEventDate').value : '',
+        venue: $('#fieldVenue') ? $('#fieldVenue').value.trim() : '',
+        budget: $('#fieldBudget') ? $('#fieldBudget').value.trim() : '',
+        source: `Website (${currentPage})`,
+        message: $('#fieldMessage').value.trim()
+    };
+
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        });
+
+        form.style.display = 'none';
+        success.classList.add('is-visible');
+        form.reset();
+    } catch (error) {
+        alert('Could not send enquiry. Please try again or reach us on WhatsApp.');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});
+
+
+
+
+            /* ============================================
+               9.6 SMOOTH ACTIVE NAV LINK SCROLL
+            ============================================= */
+
+            $$('a[href="index.html"], a[href="services.html"]').forEach(link => {
+                link.addEventListener('click', e => {
+                    const target = link.getAttribute('href');
+                    const current = location.pathname.split('/').pop() || 'index.html';
+                    if (target === current) {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+
+
+            /* ============================================
+               9.7 HERO HEADLINE SCROLL RISE, ZOOM & VANISH
+            ============================================= */
+
+            const heroSection = $('#heroSection');
+            const heroHeadline = $('#hero-title');
+            const heroActions = $('#heroActions');
+            const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let targetHeroProgress = 0;
+            let smoothHeroProgress = 0;
+            let heroRafPending = false;
+
+            const updateHeroProgressTarget = () => {
+                if (!heroSection) return;
+                const rect = heroSection.getBoundingClientRect();
+                const scrollableDistance = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+                const scrolled = Math.max(0, Math.min(scrollableDistance, -rect.top));
+                targetHeroProgress = scrolled / scrollableDistance;
+
+                if (!heroRafPending) {
+                    heroRafPending = true;
+                    requestAnimationFrame(renderHeroHeadlineScroll);
+                }
+            };
+
+            const renderHeroHeadlineScroll = () => {
+                heroRafPending = false;
+                if (!heroHeadline) return;
+
+                if (prefersReducedMotion) {
+    smoothHeroProgress = targetHeroProgress;
+} else {
+    smoothHeroProgress += (targetHeroProgress - smoothHeroProgress) * 0.065; // was 0.18 — lower = slower, silkier glide
+    if (Math.abs(targetHeroProgress - smoothHeroProgress) < 0.0002) {
+        smoothHeroProgress = targetHeroProgress;
+    }
+}
+
+
+                const p = smoothHeroProgress; // 0 at top -> 1 at end of hero scroll
+
+                // Smooth ease-in-out curve for dramatic rise + enlargement
+                const ease = p * p * (3 - 2 * p);
+
+                // 1. Rises upward toward the center/top of screen as you scroll
+                const riseY = -ease * (window.innerHeight * 0.34);
+
+                // 2. Scales up large (1.0 -> 2.35x) as it climbs
+                const scale = 1 + Math.pow(p, 1.25) * 1.35;
+
+                // 3. Stays crisp while climbing & enlarging, then dissolves & vanishes cleanly
+                const fadeStart = 0.42;
+                const fadeT = Math.max(0, Math.min(1, (p - fadeStart) / (1 - fadeStart)));
+                const opacity = 1 - Math.pow(fadeT, 1.45);
+                const blurPx = Math.pow(fadeT, 1.6) * 10;
+
+                heroHeadline.style.transform = `translate3d(0, ${riseY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+                heroHeadline.style.opacity = opacity.toFixed(3);
+                heroHeadline.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+                heroHeadline.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+
+                // Hero action buttons fade & drift slightly earlier so the enlarged headline owns the frame
+                if (heroActions) {
+                    const btnFade = Math.max(0, Math.min(1, p / 0.42));
+                    const btnOpacity = 1 - btnFade;
+                    const btnY = -btnFade * 28;
+                    heroActions.style.transform = `translate3d(0, ${btnY.toFixed(2)}px, 0)`;
+                    heroActions.style.opacity = btnOpacity.toFixed(3);
+                    heroActions.style.pointerEvents = btnOpacity < 0.15 ? 'none' : 'auto';
+                }
+
+                if (smoothHeroProgress !== targetHeroProgress) {
+                    heroRafPending = true;
+                    requestAnimationFrame(renderHeroHeadlineScroll);
+                }
+            };
+
+            updateHeroProgressTarget();
+            window.addEventListener('resize', updateHeroProgressTarget, { passive: true });
+
+
+            /* ============================================
+               9.8 SCROLL PROGRESS & VELOCITY-SENSITIVE HEADER
+            ============================================= */
+
+            const progress = $('#scrollProgress');
+            const header = $('.hud-header');
+
+            let lastScrollY = scrollY;
+            let lastScrollTime = performance.now();
+            let currentAlpha = 0;
+            let targetAlpha = 0;
+            let settleTimer = null;
+
+            const renderHeaderOpacity = alpha => {
+                if (!header) return;
+                const clamped = Math.max(0, Math.min(0.94, alpha));
+                const blur = clamped > 0.02 ? (clamped / 0.94) * 18 : 0;
+                const borderAlpha = clamped > 0.05 ? Math.min(0.16, clamped * 0.18) : 0;
+
+                header.style.setProperty('--header-alpha', clamped.toFixed(3));
+                header.style.setProperty('--header-blur', `${blur.toFixed(1)}px`);
+                header.style.setProperty('--header-border-alpha', borderAlpha.toFixed(3));
+            };
+
+            const animateHeaderOpacity = () => {
+                currentAlpha += (targetAlpha - currentAlpha) * 0.22;
+                if (Math.abs(targetAlpha - currentAlpha) < 0.004) {
+                    currentAlpha = targetAlpha;
+                }
+                renderHeaderOpacity(currentAlpha);
+                if (currentAlpha !== targetAlpha) {
+                    requestAnimationFrame(animateHeaderOpacity);
+                }
+            };
+
+            const syncHeaderOnScroll = () => {
+                if (!header) return;
+
+                const now = performance.now();
+                const dy = Math.abs(scrollY - lastScrollY);
+                const dt = Math.max(16, now - lastScrollTime);
+                const velocity = dy / dt;
+
+                lastScrollY = scrollY;
+                lastScrollTime = now;
+
+                if (scrollY <= 8) {
+                    targetAlpha = 0;
+                    clearTimeout(settleTimer);
+                    animateHeaderOpacity();
+                    return;
+                }
+
+                const depthBase = Math.min(0.62, (scrollY / 420) * 0.62);
+                const speedBoost = Math.min(0.45, velocity * 0.24);
+                targetAlpha = Math.min(0.94, Math.max(0.14, depthBase + speedBoost));
+
+                animateHeaderOpacity();
+
+                clearTimeout(settleTimer);
+                settleTimer = setTimeout(() => {
+                    targetAlpha = scrollY <= 8 ? 0 : Math.min(0.84, Math.max(0.22, (scrollY / 340) * 0.84));
+                    animateHeaderOpacity();
+                }, 140);
+            };
+
+            syncHeaderOnScroll();
+
+            addEventListener(
+                'scroll',
+                () => {
+                    const max =
+                        document.documentElement.scrollHeight -
+                        innerHeight;
+
+                    if (progress) {
+                        progress.style.width =
+                            (max ? scrollY / max * 100 : 0) + '%';
+                    }
+
+                    updateHeroProgressTarget();
+                    syncHeaderOnScroll();
+                },
+                {
+                    passive: true
+                }
+            );
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
